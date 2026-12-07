@@ -1,18 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { Calculator as RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 
+import { getOperationSymbol } from '../constants/operations'
 import { calculate } from '../services/calculatorService'
 import type { Operation } from '../types/calculator'
 
 import { Display } from './Display'
+import { NumberInput } from './NumberInput'
 import { OperationSelector } from './OperationSelector'
-
-const operationSymbols: Record<Operation, string> = {
-  add: '+',
-  subtract: '−',
-  multiply: '×',
-  divide: '÷',
-}
 
 export function Calculator() {
   const [a, setA] = useState('')
@@ -25,7 +20,7 @@ export function Calculator() {
 
   const expression =
     a.trim() !== '' || b.trim() !== ''
-      ? `${a || '0'} ${operationSymbols[operation]} ${b || '0'}`
+      ? `${a || '0'} ${getOperationSymbol(operation)} ${b || '0'}`
       : undefined
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,7 +77,7 @@ export function Calculator() {
       <div className="w-full max-w-md">
         <div className="rounded-[2.25rem] border-4 border-zinc-900 bg-zinc-200 p-6 shadow-[0_12px_0_0_#18181b,0_24px_38px_rgba(0,0,0,0.14),inset_0_4px_0_rgba(255,255,255,0.8)]">
           {/* CASE */}
-          <header className="mb-5 flex items-center justify-between gap-4">
+          <header className="mb-5 flex items-center justify-end">
 
             {/* Classic decorative solar panel */}
             <div
@@ -108,43 +103,19 @@ export function Calculator() {
             {/* Chunky Number Inputs */}
             <div className="rounded-3xl border-[3px] border-zinc-900 bg-zinc-300/80 p-3.5 shadow-[inset_0_3px_0_rgba(0,0,0,0.08)]">
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label
-                    htmlFor="number-a"
-                    className="mb-1.5 block font-mono text-[11px] font-extrabold tracking-wider text-zinc-700 uppercase"
-                  >
-                    Number A
-                  </label>
+                <NumberInput
+                  id="number-a"
+                  label="Number A"
+                  value={a}
+                  onChange={setA}
+                />
 
-                  <input
-                    id="number-a"
-                    type="number"
-                    step="any"
-                    value={a}
-                    onChange={(event) => setA(event.target.value)}
-                    placeholder="0"
-                    className="w-full rounded-2xl border-[3px] border-zinc-900 bg-white px-3.5 py-3 font-mono text-xl font-bold text-zinc-950 placeholder:text-zinc-300 shadow-[inset_0_3px_0_rgba(0,0,0,0.1)] outline-none transition focus:bg-zinc-50 focus:ring-4 focus:ring-zinc-900/15"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="number-b"
-                    className="mb-1.5 block font-mono text-[11px] font-extrabold tracking-wider text-zinc-700 uppercase"
-                  >
-                    Number B
-                  </label>
-
-                  <input
-                    id="number-b"
-                    type="number"
-                    step="any"
-                    value={b}
-                    onChange={(event) => setB(event.target.value)}
-                    placeholder="0"
-                    className="w-full rounded-2xl border-[3px] border-zinc-900 bg-white px-3.5 py-3 font-mono text-xl font-bold text-zinc-950 placeholder:text-zinc-300 shadow-[inset_0_3px_0_rgba(0,0,0,0.1)] outline-none transition focus:bg-zinc-50 focus:ring-4 focus:ring-zinc-900/15"
-                  />
-                </div>
+                <NumberInput
+                  id="number-b"
+                  label="Number B"
+                  value={b}
+                  onChange={setB}
+                />
               </div>
             </div>
 

@@ -1,3 +1,4 @@
+import { OPERATIONS } from '../constants/operations'
 import type { Operation } from '../types/calculator'
 
 interface OperationSelectorProps {
@@ -5,24 +6,13 @@ interface OperationSelectorProps {
   onChange: (operation: Operation) => void
 }
 
-const operations: {
-  value: Operation
-  label: string
-  symbol: string
-}[] = [
-  { value: 'add', label: 'Sum', symbol: '+' },
-  { value: 'subtract', label: 'Sub', symbol: '−' },
-  { value: 'multiply', label: 'Mul', symbol: '×' },
-  { value: 'divide', label: 'Div', symbol: '÷' },
-]
-
 export function OperationSelector({
   value,
   onChange,
 }: OperationSelectorProps) {
   return (
     <div className="grid grid-cols-4 gap-3">
-      {operations.map((operation) => {
+      {OPERATIONS.map((operation) => {
         const isSelected = value === operation.value
 
         return (
